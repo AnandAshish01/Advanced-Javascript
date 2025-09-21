@@ -1,0 +1,21 @@
+| Comparison     | Type Coercion?  | Example               | Result  |
+| -------------- | --------------  | ------------------    | ------ |
+| `==` (loose)   | ✅ Yes          | `null == undefined`  | `true`  |
+| `===` (strict) | ❌ No           | `null === undefined` | `false` |
+| `0 == "0"`     | ✅ Yes          | Converts string      | `true`  |
+| `0 === "0"`    | ❌ No           | Different types      | `false` |
+| `false == 0`   | ✅ Yes          | `true`               | `true`  |
+| `false === 0`  | ❌ No           | `false`              | `false` |
+
+
+
+| Expression           | Type Coercion | Converted To | Result |
+| -------------------- | ------------- | ------------ | ------ |
+| `undefined > 0`      | Yes           | `NaN > 0`    | false  |
+| `undefined == 0`     | No            | -            | false  |
+| `undefined >= 0`     | Yes           | `NaN >= 0`   | false  |
+| `NaN == NaN`         | No            | -            | false  |
+| `NaN === NaN`        | No            | -            | false  |
+| `Number.isNaN(NaN)`  | -             | -            | true   |
+| `null == undefined`  | Yes           | -            | true   |
+| `null === undefined` | No            | -            | false  |

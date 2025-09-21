@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai And Javascript</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+
+<script>
+//     const sayName = function(str) {
+//     console.log(str, new Date());
+//   }
+//   //setIntrval It prints the values after every 2 seconds:
+// //   setInterval(sayName, 1000)
+
+//   //setIntrval can also take the third paramter value:
+//   const intervalId = setInterval(sayName, 1000, "Anand")
+
+//   //TO stop the interval we use clearInterval()::
+//   clearInterval(intervalId)
+
+let setTime;
+const printText = function() {
+   console.log(document.querySelector('h1').innerHTML, new Date());
+}
+
+ document.querySelector('#start').addEventListener
+ ('click', function(){
+    setTime = setInterval(printText, 2000)
+ })
+
+ document.querySelector('#stop').addEventListener
+ ('click', function(){
+    clearInterval(setTime)
+ })
+
+
+
+</script>
+</html>

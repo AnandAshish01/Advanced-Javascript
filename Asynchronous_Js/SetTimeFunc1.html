@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai OR Code</h1>
+    <button id="stop">Stop</button>
+</body>
+
+<script>
+
+    //This Method executes after the given time ::
+    // setTimeout(function(){
+    //     console.log("Ashish");
+    // }, 2000)
+
+    //way -->2::
+    // const sayAshish = function(){
+    //     console.log("Ashish");
+    // }
+    // setTimeout(sayAshish,  2000)
+
+    //change the html text after 2 mins and if before we press stop button it must not change..
+    const changeText = function(){
+        document.querySelector('h1').innerHTML
+        = "best JS Series!"
+    }
+    const changeMe = setTimeout(changeText, 3000)
+
+    //TO stop timer function we use clearTimeOut::
+    document.querySelector('#stop'). 
+    addEventListener('click', function(){
+        clearTimeout(changeMe)
+        console.log("STOPPED");
+        
+    })
+</script>
+</html>

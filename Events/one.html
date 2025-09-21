@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>htnml Events</title>
+  </head>
+  <body style="background-color: #414141; color: aliceblue">
+    <h2>Amazing image</h2>
+    <div>
+      <ul id="images">
+        <li>
+          <img
+            width="200px"
+            id="photoshop"
+            src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+            alt="photoshop"
+          />
+        </li>
+        <li>
+          <img
+            width="200px"
+            id="japan"
+            src="https://images.pexels.com/photos/3532553/pexels-photo-3532553.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+            alt=""
+          />
+        </li>
+        <li>
+          <img
+            width="200px"
+            id="river"
+            src="https://images.pexels.com/photos/3532551/pexels-photo-3532551.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+            alt=""
+          />
+        </li>
+        <li>
+          <img
+            width="200px"
+            id="owl"
+            src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+            alt=""
+          />
+        </li>
+        <li>
+          <img
+            width="200px"
+            id="prayer"
+            src="https://images.pexels.com/photos/2522671/pexels-photo-2522671.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+            alt=""
+          />
+        </li>
+        <li>
+          <a style="color: aliceblue" href="https://google.com" id="google"
+            >Google</a
+          >
+        </li>
+      </ul>
+    </div>
+  </body>
+  <script>
+    //Way->1 Using inline onclick so we will not use that that is not efficient and scalable..
+
+    /*way->2 There may be some problems in this too we donot get much informations we must use event listeners */
+    // document.getElementById('owl').onclick = function(){
+    //     alert("owl was clicked")
+    // }
+
+    /*
+    way->3 Since eventListeners give us more information about the event we can use them to get more information about the event and also guves ability about propogation
+    */
+    // document.getElementById("owl").addEventListener(
+    //   "click",
+    //   function (e) {
+    //     console.log(e);
+    //   },
+    //   false
+    // );
+
+    /* 
+ Need to learn about this in events::
+ type, timestamp, defaultPrevented, 
+ target, toElement, srcElement, currentTarget, clientX, ClientY, screenX, screeny, altkey, ctrlKey, shiftKey, keyCode
+*/
+
+    // document.getElementById("images").addEventListener(
+    //   "click",
+    //   function (e) {
+    //     console.log("clicked inside the ul");
+    //   },
+    //   false
+    // );
+
+    //Here event bubbling since propagation is done from inside to outisde and false is default so we can remive it ::
+    // document.getElementById("owl").addEventListener(
+    //   "click",
+    //   function (e) {
+    //     console.log("owl clicked");
+    //   //This will stop propagation of the event vo bahar nhi jayega::
+    //     // e.stopPropagation();
+    //   },
+    //   false
+    // );
+
+    /*
+    when false in both cases it will cause bubbling from inside to outside 
+    will show owl clicked first :
+
+    when true in both cases it will cause capturing from up to down 
+    will show clicked inside ul then owl clicked :
+    */
+
+    document.getElementById("google").addEventListener(
+      "click",
+      function (e) {
+        //This will prevent default action of the event and google will not open::
+        e.preventDefault();
+        e.stopPropagation();
+        console.log("google clicked");
+      },
+      false
+    );
+
+    //If we click on image it must get disappeared::--> Event spill over
+    document.querySelector("#images").addEventListener("click", function (e) {
+      console.log(e.target.parentNode);
+
+      //Kisi bhi cheej ko remove karne ke liye::
+      // let removeIt = e.target.parentNode;
+      // removeIt.remove();
+
+      //Other method::
+      // removeIt.parentNode.removeChild(removeIt)
+
+      /*Agar hum yaha pe google pe click karte hain to
+      vo li and uska parent element  ul hai to poora ul remove ho jayega 
+      usse bachne ke liye :*/
+      if (e.target.tagName === "IMG") {
+        console.log(e.target.id);
+        let removeIt = e.target.parentNode;
+        removeIt.remove();
+      }
+    });
+  </script>
+</html>
